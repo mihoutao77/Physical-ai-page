@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Feng | Physics × AI</title>
+  <style>
+    :root {
+      --bg: #0a0e17;
+      --text: #e2e8f0;
+      --accent: #60a5fa;
+      --accent-dark: #3b82f6;
+      --card: #111827;
+      --border: #1e293b;
+      --muted: #94a3b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      padding: 160px 0 100px;
+      text-align: center;
+      background: linear-gradient(135deg, #0f172a 0%, #02050f 100%);
+    }
+
+    h1 {
+      font-size: 4.5rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #60a5fa, #a5b4fc, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .tagline {
+      font-size: 1.6rem;
+      color: var(--muted);
+      margin: 1rem 0 2rem;
+    }
+
+    .tagline-gradient {
+      background: linear-gradient(90deg, #60a5fa, #a5b4fc, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    section {
+      padding: 100px 0;
+    }
+
+    h2 {
+      font-size: 2.8rem;
+      color: var(--accent);
+      margin-bottom: 2.5rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    h2:after {
+      content: "";
+      position: absolute;
+      width: 80px;
+      height: 5px;
+      background: var(--accent);
+      bottom: -16px;
+      left: 0;
+      border-radius: 3px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 32px;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      border-color: var(--accent);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 32px;
+    }
+
+    .project-title {
+      color: var(--accent);
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .tags {
+      margin: 1.2rem 0;
+      font-size: 0.95rem;
+    }
+
+    .tag {
+      background: #1e293b;
+      color: #cbd5e1;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-right: 10px;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    footer {
+      text-align: center;
+      padding: 100px 0 60px;
+      color: #64748b;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 768px) {
+      h1 { font-size: 3.4rem; }
+      header { padding: 120px 0 80px; }
+      section { padding: 80px 0; }
+      h2 { font-size: 2.4rem; }
+      .project-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <h1>Feng</h1>
+      <div class="tagline">
+        <span class="tagline-gradient">AI Learner</span>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="container">
+      <h2>About Me</h2>
+      <div class="card">
+        <p style="margin: 1.6rem 0;">
+          My current focus lies in building and understanding world models at different levels of abstraction:
+        </p>
+        <ul style="margin-left: 2rem; list-style: square;">
+          <li>Continuous, physics-grounded world models using neural operators, PDE surrogates, and physics-informed architectures</li>
+          <li>Scalable video / spatiotemporal world models trained with masked auto-regressive or diffusion objectives</li>
+          <li>Latent world models that compress high-dimensional physical states into structured, interpretable latent spaces</li>
+          <li>World models that incorporate symbolic knowledge, equivariance, and conservation laws as strong inductive biases</li>
+          <li>Generative world models capable of long-horizon rollout, counterfactual reasoning, and planning in imagined futures</li>
+        </ul>
+        <p style="margin-top: 1.6rem;">
+          The long-term goal is to create compact, composable, and verifiable world models that bridge low-level sensorimotor prediction with high-level physical reasoning — ultimately helping accelerate scientific discovery and enable more robust autonomous systems.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Some Experiments</h2>
+      <div class="project-grid">
+
+        <div class="card">
+          <div class="project-title">4D World Model from Monocular Video Streams</div>
+          <p>Exploring reconstruction and novel-view synthesis of dynamic 4D scenes from in-the-wild monocular videos, aiming for consistent long-term spatiotemporal coherence and physics-aware generation.</p>
+          <div class="tags">
+            <span class="tag">NeRF</span>
+            <span class="tag">Gaussian Splatting</span>
+            <span class="tag">4D</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="project-title">Large World Model for Interactive 3D Environments</div>
+          <p>Building generative world models that create explorable, consistent 3D worlds from text/image/video prompts, with focus on spatial intelligence and real-time interaction for robotics simulation.</p>
+          <div class="tags">
+            <span class="tag">LWM</span>
+            <span class="tag">Generative 3D</span>
+            <span class="tag">Spatial AI</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="project-title">Physics-Grounded Latent Dynamics World Model</div>
+          <p>Training latent world models with strong inductive biases from physics (conservation laws, equivariance) to enable long-horizon rollout, counterfactual simulation, and planning in physical systems.</p>
+          <div class="tags">
+            <span class="tag">JEPA</span>
+            <span class="tag">Dreamer-style</span>
+            <span class="tag">Physics-informed</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>world model, world works, 2026</p>
+      <p style="margin-top: 1.4rem;">
+        Feel free to reach out if you're also interested in world model / physical ai!
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
